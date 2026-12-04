@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — Goob Nonna</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1c1c1e;
+      color: #e8e4dc;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    a { color: #c49a40; }
+    a:hover { color: #dab050; }
+    h1 {
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: #e8e4dc;
+      border-bottom: 2px solid #3a3a40;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+    .back-link { margin-bottom: 30px; display: block; font-size: 13px; }
+    h2 {
+      font-size: 18px;
+      color: #c49a40;
+      margin-top: 36px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h3 {
+      font-size: 15px;
+      color: #e8e4dc;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    p { margin-bottom: 14px; }
+    hr {
+      border: none;
+      border-top: 1px solid #3a3a40;
+      margin: 32px 0;
+    }
+    .signal-chain {
+      background: #2a2a2e;
+      border: 1px solid #3a3a40;
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-align: center;
+      margin: 16px 0;
+      color: #c49a40;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      color: #c49a40;
+      border-bottom: 1px solid #3a3a40;
+      padding: 6px 10px;
+    }
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #2a2a2e;
+    }
+    .env-diagram {
+      background: #2a2a2e;
+      border: 1px solid #3a3a40;
+      border-radius: 4px;
+      padding: 12px 20px;
+      font-size: 14px;
+      line-height: 1.4;
+      margin: 14px 0;
+      white-space: pre;
+    }
+    ul, ol { margin: 10px 0 14px 24px; }
+    li { margin-bottom: 6px; }
+    strong { color: #e8e4dc; }
+    .recipe { margin: 10px 0 10px 16px; font-size: 13px; }
+    .recipe li { margin-bottom: 2px; }
+    .patch-idea {
+      background: #2a2a2e;
+      border-left: 3px solid #c49a40;
+      padding: 8px 14px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+    .patch-idea strong { color: #c49a40; }
+    .step-list li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<main>
+
+<a href="../index.html" class="back-link">&larr; Back to Synth</a>
+
+<h1>Getting Started</h1>
+<p>You don't need to know anything about synthesizers to start making sounds. This guide gives you enough to experiment — the best way to learn is to twist knobs and listen.</p>
+
+<h2>The Big Idea</h2>
+
+<p>A synthesizer generates a sound, shapes it, and controls when you hear it. Goob Nonna does this in a chain:</p>
+
+<div class="signal-chain">Oscillators &rarr; Mixer &rarr; Filter &rarr; Amplifier &rarr; Reverb &rarr; Speakers</div>
+
+<p>Each link in the chain does one job. That's it. Everything else is just controlling <em>how</em> each link does its job.</p>
+
+<hr>
+
+<h2>The Modules</h2>
+
+<h3>Oscillators: Where Sound Begins</h3>
+
+<p>Oscillators produce raw tones. You have two (OSC 1 and OSC 2), and each can produce four waveforms. The waveform you pick is your starting material — everything downstream sculpts it.</p>
+
+<table>
+  <tr><th>Waveform</th><th>Character</th><th>Good For</th></tr>
+  <tr><td><strong>Sawtooth</strong></td><td>Bright, buzzy, rich in harmonics</td><td>Basses, leads, brass, strings — the workhorse</td></tr>
+  <tr><td><strong>Square</strong></td><td>Hollow, woody, odd harmonics only</td><td>Clarinets, retro leads, sub basses</td></tr>
+  <tr><td><strong>Triangle</strong></td><td>Soft, pure, almost sinusoidal</td><td>Flutes, sub basses, gentle pads</td></tr>
+  <tr><td><strong>Narrow Pulse</strong></td><td>Thin, nasal, reedy</td><td>Oboe-like tones, plucky sounds</td></tr>
+</table>
+
+<p><strong>Octave</strong> (the footage setting: 32', 16', 8', 4', 2') shifts pitch by whole octaves. 8' is "normal." Lower numbers = higher pitch.</p>
+
+<p><strong>Frequency</strong> detunes the oscillator by semitones. Set OSC 2 slightly off from OSC 1 (try &plusmn;0.1 to &plusmn;0.3) to get a thick, chorused sound. This is one of the simplest and most satisfying things you can do.</p>
+
+<h3>Mixer: Blending Sources</h3>
+
+<p>Three volume knobs — one per source (OSC 1, OSC 2, Noise). Turn them up to hear them, down to mute them. Noise is useful for adding breath, texture, or making percussion.</p>
+
+<h3>Filter: Sculpting the Tone</h3>
+
+<p>The filter removes frequencies from the sound. Think of it as a tone control with superpowers.</p>
+
+<ul>
+  <li><strong>Cutoff</strong> — the most important knob on the synth. Sweep it and listen. It controls which frequencies pass through. Low = dark and muffled. High = bright and open.</li>
+  <li><strong>Resonance</strong> — boosts frequencies right at the cutoff point. Low values add subtle emphasis. High values create a sharp, whistling peak. At maximum, the filter self-oscillates and becomes its own sound source.</li>
+  <li><strong>ENV AMT</strong> — how much the envelope (see below) moves the cutoff. Positive values open the filter on each note, then close it. Negative values do the reverse. This is how you get that classic "wah" on each keypress.</li>
+  <li><strong>KB TRACK</strong> — makes the filter cutoff follow the keyboard. At 1:1, higher notes sound brighter (like a real instrument). At 0, every note has the same brightness regardless of pitch.</li>
+</ul>
+
+<h3>Envelope: Shaping Notes Over Time</h3>
+
+<p>The envelope controls <em>how a note evolves</em> from the moment you press a key to after you release it. Four sliders:</p>
+
+<div class="env-diagram">    /\
+   /  \___________
+  /    \          \
+ /      \          \
+A   D    S          R</div>
+
+<ul>
+  <li><strong>Attack</strong> — how fast the sound reaches full volume (0 = instant snap, high = slow swell)</li>
+  <li><strong>Decay</strong> — how fast it drops from the peak to the sustain level</li>
+  <li><strong>Sustain</strong> — the level held while you keep the key pressed (this is a <em>level</em>, not a time)</li>
+  <li><strong>Release</strong> — how long the sound fades after you let go</li>
+</ul>
+
+<p><strong>Quick recipes:</strong></p>
+<ul class="recipe">
+  <li>Pluck/percussion: fast A, fast D, zero S, short R</li>
+  <li>Pad/strings: slow A, medium D, high S, long R</li>
+  <li>Organ: zero A, zero D, full S, zero R</li>
+</ul>
+
+<p>The envelope also modulates the filter (via ENV AMT), which is where most of the expressive character comes from.</p>
+
+<h3>VCA: The Volume Gate</h3>
+
+<p>The VCA controls <em>whether you hear anything</em>. Three modes:</p>
+
+<ul>
+  <li><strong>ENV</strong> — the envelope controls volume. This is what you want 95% of the time.</li>
+  <li><strong>KB RLS</strong> — instant attack, but uses the envelope's release time when you let go. Good for organ-like sounds with a fade-out.</li>
+  <li><strong>DRONE</strong> — always on. Sound plays continuously. Useful with the sequencer or for ambient textures.</li>
+</ul>
+
+<h3>LFO: Automatic Movement</h3>
+
+<p>The LFO (Low Frequency Oscillator) is too slow to hear as a tone — instead it wobbles other things. The <strong>Mod Wheel</strong> controls how much it affects:</p>
+
+<ul>
+  <li><strong>PITCH AMT</strong> — vibrato (wobbling pitch). A little goes a long way.</li>
+  <li><strong>CUTOFF AMT</strong> — wah-wah effect (wobbling the filter). Classic.</li>
+  <li><strong>PW AMT</strong> — pulse width modulation (wobbling the shape of pulse waves). Gives a swirling, animated quality.</li>
+</ul>
+
+<p>Try different LFO waveforms: Triangle for smooth wobble, Square for trills, S/H (Sample &amp; Hold) for random robotic steps.</p>
+
+<h3>Reverb</h3>
+
+<p>One knob: MIX. Turn it up for space, down for dry. Simple.</p>
+
+<hr>
+
+<h2>Interesting Default Interactions</h2>
+
+<p>These things happen automatically without patching any cables:</p>
+
+<ol>
+  <li><strong>Envelope &rarr; Filter + VCA</strong> — Every keypress opens the filter <em>and</em> controls volume simultaneously. This is why the synth sounds musical out of the box. Crank ENV AMT to hear the filter sweep.</li>
+  <li><strong>Two detuned oscillators</strong> — Turn up OSC 2's level, set both to sawtooth, and detune OSC 2 slightly. Instant thick analog sound. This is the foundation of countless classic synth patches.</li>
+  <li><strong>Resonance + Envelope</strong> — High resonance + moderate ENV AMT creates an aggressive, squelchy attack on each note. The "acid" sound.</li>
+  <li><strong>LFO + Mod Wheel</strong> — The mod wheel scales <em>all three</em> LFO destinations at once. So you can set up pitch vibrato, filter wobble, and PWM, then bring them all in gradually with the wheel.</li>
+  <li><strong>Keyboard Tracking + Filter</strong> — With KB TRACK at 1:1, the filter opens as you play higher notes. Without it, high notes sound dull. This is subtle but crucial for playable sounds.</li>
+</ol>
+
+<hr>
+
+<h2>Patching: The Modular Part</h2>
+
+<p>The jacks on the panel let you rewire the synth. There are three kinds:</p>
+
+<ul>
+  <li><strong>Outputs</strong> (red-tinted rings) — sources of signal</li>
+  <li><strong>Inputs</strong> (blue-tinted rings) — destinations that accept signal</li>
+  <li><strong>Mult</strong> (gray rings) — four jacks wired together; each works as either</li>
+</ul>
+
+<p><strong>To patch:</strong> Click an output jack, then click an input jack. A cable appears. Click the cable to remove it, or right-click a jack to unplug its cable. Each jack can only hold one cable.</p>
+
+<p><strong>The key concept:</strong> Audio inputs (the mixer's three inputs, the filter's INPUT, VCA IN, REVERB IN) and the envelope's TRIGGER IN <em>replace</em> whatever was connected there by default. Pull the cable out, and the default connection comes back. Control inputs (PITCH IN, CUTOFF IN, RATE IN and the rest) <em>add</em> to what the knobs and keyboard are already doing. Either way you can't break anything permanently — just unplug.</p>
+
+<p>Pitch inputs follow the one-volt-per-octave standard, and the LFO and envelope are strong signals: straight into PITCH IN or CUTOFF IN they sweep several octaves. Run them through the <strong>Attenuator</strong> first for something subtler.</p>
+
+<h3>Patch Ideas to Try</h3>
+
+<div class="patch-idea"><strong>S/H OUT &rarr; CUTOFF IN</strong> — Random filter cutoff on every LFO cycle. Instant robot.</div>
+<div class="patch-idea"><strong>+ENV OUT &rarr; ATTENUATOR &rarr; OSC 1 PITCH IN</strong> — Envelope controls pitch. Notes swoop up or down on each keypress; the attenuator sets how far and which way.</div>
+<div class="patch-idea"><strong>WAVE OUT &rarr; ATTENUATOR &rarr; OSC 2 PITCH IN</strong> — Vibrato on one oscillator only, independent of the mod wheel.</div>
+<div class="patch-idea"><strong>KB VEL OUT &rarr; CUTOFF IN</strong> — Velocity-sensitive filter with a MIDI keyboard (harder playing = brighter).</div>
+<div class="patch-idea"><strong>WAVE OUT (square) &rarr; TRIGGER IN</strong> — The LFO fires the envelope by itself: a rhythm with no keys held.</div>
+<div class="patch-idea"><strong>GATE OUT &rarr; SYNC IN, RATE at minimum, S/H OUT &rarr; CUTOFF IN</strong> — A new random filter setting with every key.</div>
+<div class="patch-idea"><strong>KB OUT &rarr; RATE IN</strong> — The LFO tracks the keyboard, fast enough to be a third oscillator.</div>
+<div class="patch-idea"><strong>OSC 1 WAVE OUT &rarr; OSC 2 LIN FM IN</strong> — Metallic, bell-like tones.</div>
+<div class="patch-idea"><strong>RESONANCE all the way up, mixer knobs down, KBD TRACK 1:1</strong> — No cables: the filter sings a sine wave you can play.</div>
+
+<h3>The Utility Modules</h3>
+
+<ul>
+  <li><strong>Mult</strong> — Splits one signal into copies. Patch something into any one jack, take it from the others.</li>
+  <li><strong>Attenuator</strong> — Scales a signal down, or inverts it (center is off). With nothing plugged into its input it puts out a steady voltage you set with the knob: patch its OUTPUT into PITCH IN to transpose, or into RATE IN to push the LFO past its knob.</li>
+  <li><strong>High Pass</strong> — Removes low frequencies, gently. Patch audio through it to thin things out.</li>
+</ul>
+
+<h3>The Rear Panel</h3>
+
+<p>Under the <strong>&#8942;</strong> menu: <strong>CLK IN</strong> steps the arpeggiator or sequencer from any pulse (try the LFO's square wave), <strong>ON/OFF IN</strong> starts and stops it, <strong>RESET IN</strong> sends it back to the first step, and <strong>CLK OUT</strong> pulses on every step.</p>
+
+<hr>
+
+<h2>Arpeggiator &amp; Sequencer</h2>
+
+<p>The ARP/SEQ module and the three colored buttons below the GLIDE knob work together.</p>
+
+<h3>Using the Arpeggiator</h3>
+
+<ol class="step-list">
+  <li>Make sure the <strong>MODE</strong> switch is set to <strong>ARP</strong></li>
+  <li>Press the <strong>PLAY</strong> button (green) to activate the arpeggiator</li>
+  <li>Hold down some notes on the keyboard &mdash; the arp will play them one at a time rhythmically</li>
+  <li>Use the <strong>RATE</strong> knob to change speed (20&ndash;280 BPM)</li>
+  <li>Try different <strong>DIRECTION</strong> settings: ORDR plays notes as you played them, FWD/BKWD ping-pongs, RNDM shuffles</li>
+  <li>Set <strong>OCT/SEQ</strong> to 2 or 3 to spread the pattern across octaves</li>
+  <li>Press <strong>HOLD</strong> (blue) to latch &mdash; you can lift your fingers and the pattern keeps going. Play new notes to add them. Lift all fingers first if you want to start a new pattern.</li>
+  <li>Press <strong>PLAY</strong> again to stop</li>
+</ol>
+
+<h3>Recording a Sequence</h3>
+
+<ol class="step-list">
+  <li>Set <strong>MODE</strong> to <strong>REC</strong> and <strong>OCT/SEQ</strong> to 1, 2, or 3 (selects which slot to record into)</li>
+  <li>Play notes on the keyboard &mdash; each note becomes a step. The first note erases any existing sequence in that slot.</li>
+  <li>Use the buttons for special steps:
+    <ul>
+      <li><strong>PLAY &rarr; TIE</strong>: press TIE then play a note to tie it to the previous step (legato)</li>
+      <li><strong>HOLD &rarr; REST</strong>: inserts a silent step</li>
+      <li><strong>TAP &rarr; ACCENT</strong>: press before a note to accent it</li>
+    </ul>
+  </li>
+  <li>When done, switch <strong>MODE</strong> to <strong>SEQ</strong></li>
+</ol>
+
+<h3>Playing Back a Sequence</h3>
+
+<ol class="step-list">
+  <li>Set <strong>MODE</strong> to <strong>SEQ</strong> and <strong>OCT/SEQ</strong> to the slot you recorded</li>
+  <li>Press <strong>PLAY</strong> (green)</li>
+  <li>Press a note on the keyboard to set the starting pitch (transposes the sequence)</li>
+  <li>Use <strong>RATE</strong> to adjust speed</li>
+  <li>Press <strong>PLAY</strong> again to stop</li>
+</ol>
+
+<h3>Tap Tempo</h3>
+
+<p>Tap the <strong>TAP</strong> button (yellow) at least three times at your desired tempo. This overrides the RATE knob. To return control to the knob, hold TAP for about one second until its light turns off.</p>
+
+<h3>MIDI Keyboard</h3>
+
+<p>Press <strong>MIDI IN</strong> (next to the presets) and allow MIDI when the browser asks. A connected keyboard now plays the synth, through the arpeggiator and sequencer too. Its pitch and mod wheels move the ones on screen, and how hard you play comes out of <strong>KB VEL OUT</strong>: patch that somewhere to hear it. If the keyboard or your DAW sends MIDI clock, the arpeggiator follows it and the RATE knob chooses the note value. Press MIDI IN again to turn it off. Works in Chrome, Edge and Firefox.</p>
+
+<h3>Saving and Sharing a Patch</h3>
+
+<p>The address bar always holds your patch: every knob, switch and cable. Bookmark it to keep a sound, or copy it to send one. Loading a preset sets the whole panel, and <strong>Default</strong> clears it.</p>
+<p>Presets start with the <strong>Mod Wheel</strong> half up. Most of them get their motion from the LFO, so move the wheel while you play: all the way down, many go still or quiet; all the way up, they get wilder.</p>
+
+<h3>Keyboard Octave Shift</h3>
+
+<p>Hold <strong>Shift</strong> on your computer keyboard, then click <strong>PLAY</strong> to shift down one octave or <strong>TAP</strong> to shift up. Both the on-screen keys and QWERTY keys change pitch together. A toast shows the new range.</p>
+
+<h3>Glide (Portamento)</h3>
+
+<p>The <strong>GLIDE</strong> knob (next to the buttons) adds a pitch slide between notes. Turn it up and play two notes in sequence &mdash; you'll hear the pitch smoothly sweep from one to the other. At maximum, the slide takes about 2 seconds.</p>
+
+<p><strong>Legato glide:</strong> Hold Shift and turn the GLIDE knob to the right (a toast says "LEGATO GLIDE ON"). Now the synth only slides between <em>overlapping</em> notes &mdash; hold one key, press another while still holding the first. The pitch slides without retriggering the envelope (no click). If you release the first key before pressing the next, there's no slide and the envelope starts fresh. Turn Shift+GLIDE left to turn legato off.</p>
+
+<hr>
+
+<h2>First Experiment</h2>
+
+<p><strong>Tip:</strong> Hover over any knob, switch, slider, or patch jack to see a tooltip explaining what it does. Use the kebab menu (&#8942;) to switch keyboard labels between shortcuts, note names, or off.</p>
+
+<ol class="step-list">
+  <li>Play some notes — click the keyboard or use your computer keyboard (Z-M bottom row, Q-P top row)</li>
+  <li>Sweep the <strong>CUTOFF</strong> knob slowly from high to low and back</li>
+  <li>Turn up <strong>RESONANCE</strong> to about 2-3 and sweep cutoff again</li>
+  <li>Set <strong>ENV AMT</strong> to about 3, attack to 0, decay to about 3, sustain to 0 — now each note has a filter sweep</li>
+  <li>Turn up OSC 2 level, detune it slightly — notice the thickening</li>
+  <li>Push the <strong>MOD WHEEL</strong> up with some <strong>CUTOFF AMT</strong> — hear the wobble</li>
+  <li>Try a preset from the dropdown to hear what's possible</li>
+</ol>
+
+<p><strong>Tip:</strong> Double-click any knob or slider to reset it to its default value.</p>
+
+<p>From here, just experiment. Every knob does something audible. You can't damage anything.</p>
+
+</main>
+</body>
+</html>

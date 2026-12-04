@@ -48,6 +48,13 @@ test.describe('Goob Nonna Synth', () => {
       await expect(page.locator('#preset-select')).toBeVisible();
     });
 
+    test('guide link exists in kebab menu', async ({ page }) => {
+      await page.locator('#kebab-btn').click();
+      const link = page.locator('.guide-link');
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', 'docs/getting-started.html');
+    });
+
     test('with a mouse there is no tap-for-sound button: the first key plays', async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop', 'mouse');
       await expect(page.locator('.sound-on')).toHaveCount(0);
@@ -205,6 +212,20 @@ test.describe('Goob Nonna Synth', () => {
     test('output and input jacks are present', async ({ page }) => {
       expect(await page.locator('.jack-output').count()).toBeGreaterThan(0);
       expect(await page.locator('.jack-input').count()).toBeGreaterThan(0);
+    });
+  });
+
+  test.describe('Guide Page', () => {
+    test('getting-started page loads', async ({ page }) => {
+      await page.goto('/docs/getting-started.html');
+      await expect(page.locator('h1')).toHaveText('Getting Started');
+    });
+
+    test('back link returns to synth', async ({ page }) => {
+      await page.goto('/docs/getting-started.html');
+      const backLink = page.locator('.back-link');
+      await expect(backLink).toBeVisible();
+      await expect(backLink).toHaveAttribute('href', '../index.html');
     });
   });
 });
