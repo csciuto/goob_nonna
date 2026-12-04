@@ -65,6 +65,7 @@ function buildUI() {
   layout.patchCables.onConnect = (sourceId, destId, color) => { addCable(sourceId, destId, color); saveToLink(); };
   layout.patchCables.onDisconnect = (patchId) => { removeCable(patchId); saveToLink(); };
 
+  loadPresetSelector();
 
   // A share link carries a patch: set the panel from it now; the engine picks it up when audio starts
   const shared = location.hash.startsWith('#patch=') && decodePatch(location.hash.slice(7), defaults, id => !!layout.getJackElement(id));
@@ -197,6 +198,46 @@ function audioProbe() {
   return [`audio: ${ctx.state} · ${ctx.sampleRate} Hz · start: ${startStep} · engine: ${engine ? 'yes' : 'no'} · ${browser}${meter}`,
     ...changes.map(c => '  ' + c),
     ...(ctx.state === 'running' ? [] : attempts.slice(-3).map(a => '  try: ' + a))].join('\n');
+}
+
+async function loadPresetSelector() {
+  const select = document.getElementById('preset-select');
+  if (!select) return;
+
+  try {
+    const { PRESETS } = await import('./presets.js');
+    for (const preset of PRESETS) {
+      const option = document.createElement('option');
+      option.value = preset.name;
+      option.textContent = preset.name;
+      select.appendChild(option);
+    }
+
+    select.addEventListener('change', (e) => {
+      const presetName = e.target.value;
+      if (!presetName) return;
+      const preset = PRESETS.find(p => p.name === presetName);
+      if (preset) applyPreset(preset);
+      // Blur so keyboard input goes back to the synth
+      select.blur();
+    });
+
+    // Prevent select from capturing keyboard when focused
+    select.addEventListener('keydown', (e) => {
+      // Allow Enter/Space for normal select interaction, block everything else
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') {
+        select.blur();
+      }
+    });
+  } catch (err) {
+    console.warn('Presets not yet available:', err);
+  }
+}
+
+function applyPreset(preset) {
+  loadPatch(preset.settings || {}, (preset.patches || []).map(p => [p.source, p.dest]));
+  saveToLink();
+  initAudio();
 }
 
 // Build UI immediately on load — audio deferred to first user interaction
