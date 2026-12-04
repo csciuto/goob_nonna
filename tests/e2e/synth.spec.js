@@ -44,6 +44,10 @@ test.describe('Goob Nonna Synth', () => {
       await expect(wheelsSection.locator('.wheel-container')).toHaveCount(2);
     });
 
+    test('renders preset selector', async ({ page }) => {
+      await expect(page.locator('#preset-select')).toBeVisible();
+    });
+
     test('with a mouse there is no tap-for-sound button: the first key plays', async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop', 'mouse');
       await expect(page.locator('.sound-on')).toHaveCount(0);
