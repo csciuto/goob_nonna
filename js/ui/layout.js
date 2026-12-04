@@ -89,6 +89,12 @@ export class Layout {
     backPopover.className = 'back-popover hidden';
     backPopover.id = 'back-popover';
 
+    const guideLink = document.createElement('a');
+    guideLink.href = 'docs/getting-started.html';
+    guideLink.className = 'guide-link';
+    guideLink.textContent = 'Guide';
+    backPopover.appendChild(guideLink);
+
     // Key label toggle: none / key / note
     this._keyLabelSwitch = new SwitchControl({
       label: 'KEYS',
