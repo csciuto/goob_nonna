@@ -2,6 +2,8 @@ import { ensureAudioContextRunning } from './audio/audio-context.js';
 import { AudioEngine } from './audio/engine.js';
 import { Layout } from './ui/layout.js';
 import { buildControls, readState, applyState, sendAll, encodePatch, decodePatch } from './ui/controls.js';
+import { initMidiIn } from './vendor/midi-in.js';
+import { MidiClockFollower, ticksPerStep } from './arp-seq/midi-clock.js';
 import { CABLE_COLORS } from './utils/constants.js';
 import { report, startDiagnostics } from './ui/diagnostics.js';
 import { peekAudioContext, getAudioContext, attempts, changes } from './audio/audio-context.js';
@@ -66,6 +68,7 @@ function buildUI() {
   layout.patchCables.onDisconnect = (patchId) => { removeCable(patchId); saveToLink(); };
 
   loadPresetSelector();
+  setupMidi();
 
   // A share link carries a patch: set the panel from it now; the engine picks it up when audio starts
   const shared = location.hash.startsWith('#patch=') && decodePatch(location.hash.slice(7), defaults, id => !!layout.getJackElement(id));
@@ -76,6 +79,39 @@ function buildUI() {
   for (const type of ['pointerup', 'keyup', 'click', 'wheel']) {
     document.addEventListener(type, () => { clearTimeout(timer); timer = setTimeout(saveToLink, 250); }, { passive: true });
   }
+}
+
+// ── MIDI keyboard ────────────────────────────────────────────────
+
+/**
+ * MIDI IN: a keyboard plays the synth like its own keys (through the arpeggiator and sequencer too),
+ * with velocity at KB VEL OUT, both wheels moving the panel's wheels, and MIDI clock driving the
+ * arpeggiator while it runs.
+ */
+function setupMidi() {
+  const button = document.getElementById('midi-btn');
+  const wheels = layout.panels.controller;
+  const follower = new MidiClockFollower();
+  let clockTimer = null;
+  const midi = initMidiIn(button, {
+    noteOn: (note, velocity) => layout.keyboard.externalNoteOn(note, velocity),
+    noteOff: note => layout.keyboard.externalNoteOff(note),
+    bend: value => wheels.pitchWheel.setValue(value),
+    mod: value => wheels.modWheel.setValue(value),
+    clock() {
+      if (!engine) return;
+      const arpSeq = engine.getArpSeq();
+      arpSeq.setExternalClock(true, 'midi');
+      if (follower.tick(ticksPerStep(controls.arpRate.get()))) arpSeq.externalClockTick();
+      clearTimeout(clockTimer);        // the clock stopped coming: hand the tempo back to the RATE knob
+      clockTimer = setTimeout(() => arpSeq.setExternalClock(false, 'midi'), 1000);
+    },
+    start() { follower.start(); if (engine) engine.getArpSeq().externalReset(); },
+    allOff() { layout.keyboard.externalAllOff(); wheels.pitchWheel.setValue(0); },
+    status: text => layout._showToast((text + (text.endsWith('connected') && !engine ? ' · click once for sound' : '')).toUpperCase()),
+    active: on => button.setAttribute('aria-pressed', String(on)),
+  }, { storageKey: 'goobNonna.midiIn' });
+  window.__midiIn = midi.feed;       // test hook: bytes as if a keyboard sent them
 }
 
 // ── Cables ───────────────────────────────────────────────────────

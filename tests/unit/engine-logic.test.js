@@ -1,9 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GlideTracker } from '../../js/audio/glide.js';
+import { MidiClockFollower, ticksPerStep, MIDI_DIVISIONS } from '../../js/arp-seq/midi-clock.js';
 import { ArpSeqController } from '../../js/arp-seq/arp-seq-controller.js';
 import { springImpulse } from '../../js/audio/modules/reverb.js';
 import { MixerModule } from '../../js/audio/modules/mixer.js';
+import { VERSION } from '../../js/vendor/midi-in.js';
 
 describe('glide', () => {
   it('slides in a straight line (in octaves) and arrives on time', () => {
@@ -39,6 +41,26 @@ describe('glide', () => {
     g.moveTo(0, 9, 0, param);
     expect(param.setValueAtTime).toHaveBeenLastCalledWith(0, 9);
     expect(param.linearRampToValueAtTime).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('MIDI clock', () => {
+  it('the RATE knob picks a note value, half notes to 32nds', () => {
+    expect(ticksPerStep(0)).toBe(48);
+    expect(ticksPerStep(10)).toBe(3);
+    expect(MIDI_DIVISIONS).toContain(ticksPerStep(5));
+    for (const d of MIDI_DIVISIONS) expect(96 % d).toBe(0);
+  });
+
+  it('steps once per division, starting on the first tick after Start', () => {
+    const f = new MidiClockFollower();
+    const steps = n => { let c = 0; for (let i = 0; i < n; i++) if (f.tick(6)) c++; return c; };
+    expect(f.tick(6)).toBe(true);
+    expect(steps(23)).toBe(3);        // 24 ticks, one quarter note: four 16ths
+    expect(steps(24 * 10)).toBe(40);
+    f.tick(6); f.tick(6);
+    f.start();
+    expect(f.tick(6)).toBe(true);
   });
 });
 
@@ -128,5 +150,12 @@ describe('mixer overdrive', () => {
     expect(MixerModule.saturate(0.65) / 0.65).toBeLessThan(0.97);
     expect(MixerModule.saturate(2) / 2).toBeLessThan(0.7);               // two sources full up: overdriven
     expect(MixerModule.saturate(-1)).toBe(-MixerModule.saturate(1));
+  });
+});
+
+describe('shared MIDI module', () => {
+  it('the copy in js/vendor is the version package.json pins', () => {
+    const pin = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url))).vendored['midi-in'];
+    expect(VERSION).toBe(pin);
   });
 });
